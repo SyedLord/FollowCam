@@ -5,17 +5,11 @@
 *{box-sizing:border-box}body{margin:auto;max-width:900px;padding:32px 5%;font:16px/1.55 system-ui;color:#193348;background:#f9fbfd}header{background:#112d42;color:white;padding:28px;border-radius:18px}h1{font-size:42px;line-height:1;margin:14px 0}small{color:#74edcf;letter-spacing:2px;font-weight:bold}h2{margin:32px 0 10px;line-height:1.25}li{margin:.5em 0}code{overflow-wrap:anywhere;background:#e4edf4;padding:2px 4px}a{color:#065e87}aside{border-left:4px solid #0a927c;background:#def6f0;padding:16px;margin:20px 0}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #cadbe5;padding:10px;vertical-align:top}th{background:#e4edf4}summary{cursor:pointer;font-weight:600}details{padding:10px 0;border-bottom:1px solid #cadbe5}@media print{body{background:white;font-size:11pt}header{background:none;color:black;padding:0}small{color:#147769}h2{break-after:avoid}li,tr,aside{break-inside:avoid}details>*{display:block}}
 </style>
 <header><small>WINDOWS x64 &nbsp; / &nbsp; OBS DOCK + FILTER &nbsp; / &nbsp; 1.0</small><h1>FollowCam</h1><p>By SyedLord · <a style="color:#74edcf" href="https://github.com/SyedLord/FollowCam">GitHub</a></p>Choose a fixed zoom. Let the frame follow your face.</header>
-<p>FollowCam crops a wide camera feed inside OBS. Detection runs locally on the CPU. The OBS graphics adapter draws the crop. No NVIDIA card, CUDA, Python or separate AI service is required to use the filter.</p>
+<p>A wide shot shows more of your room than you want. A tight crop can cut you off when you lean sideways.</p>
+<p>FollowCam moves the crop with your face while keeping your zoom and overlay position fixed. Small movements stay inside the dead zone, and the crop holds its last target if you step away.</p>
+<h2>How lightweight is it?</h2>
+<p>Face detection runs locally on a 320 × 192 preview. Balanced checks 10 times per second, even on a 60 FPS stream. Eco reduces this to 5. OBS draws the moving crop. The model comes with the installer, and tracking works offline.</p>
 <nav><a href="#install">Install</a> · <a href="#tune">Tune</a> · <a href="#test">Check performance</a> · <a href="#gpu">Switch GPUs</a> · <a href="#fix">Troubleshoot</a></nav>
-<h2>Will it run on my PC?</h2>
-<p>Use a standard Windows x64 installation of OBS Studio 33.0.3 for the tested configuration. Older OBS major versions, other releases, portable mode, macOS, Linux and Windows ARM are unverified or unsupported by this package.</p>
-<table><tr><th>Component</th><th>Suggested starting point<br>720p30</th><th>Tested setup<br>1080p60 OBS canvas</th></tr>
-<tr><td>System</td><td>Windows 11 x64</td><td>Windows 11 x64</td></tr>
-<tr><td>CPU</td><td>Recent 4-core x64 CPU</td><td>Core i7-1355U</td></tr>
-<tr><td>Memory</td><td>8 GB, preferably 16 GB with other apps</td><td>32 GB</td></tr>
-<tr><td>Graphics</td><td>Direct3D 11 capable integrated or dedicated GPU with spare capacity</td><td>GeForce MX550</td></tr>
-<tr><td>Detection</td><td>5 per second</td><td>10 per second</td></tr></table>
-<p>These starting specs are estimates. No hardware minimum has been benchmarked. The tested OBS configuration is not a guarantee of sustained performance while gaming or streaming. Camera FPS, output FPS and detection rate are independent.</p>
 <h2 id="install">1 · Install and choose your camera</h2>
 <ol><li>Use a standard desktop install of OBS Studio for Windows x64. This package targets OBS 33 with Qt 6.11 or later in the Qt 6 series. OBS 33.0.3 is the tested engine. Set up your camera or DroidCam in OBS first.</li>
 <li>Close OBS completely. Run <b>FollowCam-Setup-v1.0.exe</b>, verify the release SHA-256 first and review the Windows administrator prompt. This build is unsigned and may show Unknown publisher, and choose <b>Install</b>. For a custom OBS location, browse to the OBS installation folder containing bin. No need to uninstall the earlier FollowCam filter first.</li>
@@ -50,5 +44,3 @@
 <p><b>Remove or update</b> To uninstall, first remove the filter from your camera, close OBS, then select FollowCam in Windows Settings → Apps → Installed apps → Uninstall. For an upgrade, leave the filter in place, exit OBS and run the new installer.</p>
 <p>References · <a href="https://obsproject.com/kb/plugins-guide">OBS plugins</a> · <a href="https://obsproject.com/kb/gpu-selection-guide">GPU selection</a> · <a href="https://obsproject.com/kb/system-requirements/">OBS requirements</a> · <a href="https://obsproject.com/kb/encoding-performance-troubleshooting">Performance</a></p>
 </html>
-
-
