@@ -27,10 +27,6 @@ On a 60 FPS stream, the default **Balanced** mode checks for a face **10 times p
 
 The installer is about **3.7 MB**, including the face detection model. [Check performance in your scene](docs/guide.md#performance).
 
-## Support FollowCam
-
-If FollowCam helps you stream, you can [buy SyedLord a chai on ChaiLink](https://www.chailink.co/syedlord) to support development.
-
 ## Get started
 
 Built for **OBS Studio 33 on Windows x64**. The installer is unsigned. [Verify your download](docs/guide.md#verify-your-download), close OBS and run setup.
