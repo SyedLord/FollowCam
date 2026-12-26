@@ -1,0 +1,17 @@
+Developer notes for the Windows x64 build
+
+The original plugin source is provided under GPL-2.0-or-later. See COPYING. Third-party components retain their licenses in followcam/data.
+
+To rebuild, use this source directory as the working folder. Install OBS 33.0.3 x64 at the default location, MSVC 18 Build Tools with x64 C++ tools and Windows SDK, and Python 3 on PATH. Adjust the two installation paths in build.cmd as needed. Create deps and extract the following packages there, preserving their archive paths.
+
+https://codeload.github.com/obsproject/obs-studio/zip/refs/tags/33.0.3
+https://codeload.github.com/simd-everywhere/simde/zip/refs/tags/v0.8.2
+https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.22.0/microsoft.ml.onnxruntime.1.22.0.nupkg
+
+The NuGet archive is a ZIP. Extract its contents directly into deps. See SOURCE-1.0.txt for Qt and installer dependencies. The OBS and SIMDe archives have versioned top-level folders. Put these files into deps as yunet.onnx and YuNet-LICENSE.txt respectively.
+
+https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/face_detection_yunet/LICENSE
+
+Run build.cmd. resize.py checks the input model SHA-256 and writes the resized model. Output is dist/followcam. The optional test executables need build/test.bgra. To reproduce this fixture draw the scikit-image v0.24.0 astronaut.png at 180x180 in the left edge of an otherwise transparent 320x180 bitmap, then save raw BGRA bytes in row order. The integration test assumes adapter index 1. Change v.adapter for another system.
+

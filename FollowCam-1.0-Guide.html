@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FollowCam · Windows setup and performance guide</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:32px 5%;font:16px/1.55 system-ui;color:#193348;background:#f9fbfd}header{background:#112d42;color:white;padding:28px;border-radius:18px}h1{font-size:42px;line-height:1;margin:14px 0}small{color:#74edcf;letter-spacing:2px;font-weight:bold}h2{margin:32px 0 10px;line-height:1.25}li{margin:.5em 0}code{overflow-wrap:anywhere;background:#e4edf4;padding:2px 4px}a{color:#065e87}aside{border-left:4px solid #0a927c;background:#def6f0;padding:16px;margin:20px 0}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #cadbe5;padding:10px;vertical-align:top}th{background:#e4edf4}summary{cursor:pointer;font-weight:600}details{padding:10px 0;border-bottom:1px solid #cadbe5}@media print{body{background:white;font-size:11pt}header{background:none;color:black;padding:0}small{color:#147769}h2{break-after:avoid}li,tr,aside{break-inside:avoid}details>*{display:block}}
+</style>
+<header><small>WINDOWS x64 &nbsp; / &nbsp; OBS DOCK + FILTER &nbsp; / &nbsp; 1.0</small><h1>FollowCam</h1><p>By SyedLord · <a style="color:#74edcf" href="https://github.com/SyedLord/FollowCam">GitHub</a></p>Choose a fixed zoom. Let the frame follow your face.</header>
+<p>FollowCam crops a wide camera feed inside OBS. Detection runs locally on the CPU. The OBS graphics adapter draws the crop. No NVIDIA card, CUDA, Python or separate AI service is required to use the filter.</p>
+<nav><a href="#install">Install</a> · <a href="#tune">Tune</a> · <a href="#test">Check performance</a> · <a href="#gpu">Switch GPUs</a> · <a href="#fix">Troubleshoot</a></nav>
+<h2>Will it run on my PC?</h2>
+<p>Use a standard Windows x64 installation of OBS Studio 33.0.3 for the tested configuration. Older OBS major versions, other releases, portable mode, macOS, Linux and Windows ARM are unverified or unsupported by this package.</p>
+<table><tr><th>Component</th><th>Suggested starting point<br>720p30</th><th>Tested setup<br>1080p60 OBS canvas</th></tr>
+<tr><td>System</td><td>Windows 11 x64</td><td>Windows 11 x64</td></tr>
+<tr><td>CPU</td><td>Recent 4-core x64 CPU</td><td>Core i7-1355U</td></tr>
+<tr><td>Memory</td><td>8 GB, preferably 16 GB with other apps</td><td>32 GB</td></tr>
+<tr><td>Graphics</td><td>Direct3D 11 capable integrated or dedicated GPU with spare capacity</td><td>GeForce MX550</td></tr>
+<tr><td>Detection</td><td>5 per second</td><td>10 per second</td></tr></table>
+<p>These starting specs are estimates. No hardware minimum has been benchmarked. The tested OBS configuration is not a guarantee of sustained performance while gaming or streaming. Camera FPS, output FPS and detection rate are independent.</p>
+<h2 id="install">1 · Install and choose your camera</h2>
+<ol><li>Use a standard desktop install of OBS Studio for Windows x64. This package targets OBS 33 with Qt 6.11 or later in the Qt 6 series. OBS 33.0.3 is the tested engine. Set up your camera or DroidCam in OBS first.</li>
+<li>Close OBS completely. Run <b>FollowCam-Setup-v1.0.exe</b>, verify the release SHA-256 first and review the Windows administrator prompt. This build is unsigned and may show Unknown publisher, and choose <b>Install</b>. For a custom OBS location, browse to the OBS installation folder containing bin. No need to uninstall the earlier FollowCam filter first.</li>
+<li>Reopen OBS and use either workflow below. Both control the same effect. The installer never changes your scene files or launches a stream.</li></ol>
+<h3>Option A · Control panel</h3>
+<p>Open <b>Docks → FollowCam</b>. Select a camera from the video source list. Choose <b>Add FollowCam</b> once. If the source already has the effect, its controls appear automatically. Selecting a different source leaves the first source unchanged. The same source used across multiple scenes shares its effect. The dock remembers your selected source in the scene collection.</p>
+<h3>Option B · Standard OBS filter</h3>
+<p>Right-click your camera → <b>Filters → Effect Filters → + → FollowCam - Face Tracking</b>. If the effect is already listed, click its name to edit it. Closing the dock does not stop tracking.</p>
+<p>For both workflows, use your camera’s normal wide 1× view. Start with 2× in FollowCam and move left and right. The dock will report face detection while the source is visible. At 1× there is no room to pan. Turn Follow face off for a centered zoom. Use the eye in OBS Filters to bypass the entire effect.</p><aside><b>Before going live</b> check the entire wide view for private items. Disabling the filter can reveal it. On face loss the filter holds its last target, but someone else can take focus. It does not recognize identities. Moving closer makes your face larger, so leave room at the edges.</aside>
+<h2 id="tune">2 · Tune your framing</h2>
+<table><tr><th>Control</th><th>Default</th><th>When to adjust</th></tr>
+<tr><td>Follow face</td><td>On</td><td>Off centers the crop and keeps the zoom.</td></tr>
+<tr><td>Locked zoom</td><td>2×</td><td>1–5×. Lower it if your head is clipped or video looks soft. At 2× a 1080p source supplies 960 × 540 pixels before scaling.</td></tr>
+<tr><td>Detections per second</td><td>10</td><td>Eco 5 · Balanced 10 · Fast 15. Range 5–20. Lower for less CPU work. Raise for faster movement.</td></tr>
+<tr><td>Follow speed</td><td>7</td><td>Raise for quicker pans, lower for softer motion.</td></tr>
+<tr><td>Dead zone</td><td>4%</td><td>Increase to 6–8% if the frame reacts to tiny movements.</td></tr>
+<tr><td>Face height from top</td><td>43%</td><td>Increase to place your face lower in the frame.</td></tr></table>
+<h2 id="test">3 · Check smoothness before streaming</h2>
+<ol><li>Use the actual scene with gameplay, camera and overlays. Open View → Stats. Keep the PC on the same power mode for both tests.</li>
+<li>In private, record locally for two minutes with the filter bypassed. Use the intended resolution, FPS and encoder. Reset Stats, enable the filter, and repeat with similar movement.</li>
+<li>Compare frames missed due to rendering lag and frames skipped due to encoding lag. Aim for zero steadily accumulating misses or skips. Check the recording for tracking delays. Network drops are a separate issue.</li>
+<li>If only the filtered run struggles, try 5 detections per second and a 720p camera feed. If both struggle, reduce scene load or try 30 FPS. Lowering detection rate alone may not solve GPU overload.</li></ol>
+<h2 id="gpu">4 · Choose the rendering GPU</h2>
+<p>Detection stays on the CPU in this build. Windows can change the GPU for the whole OBS application. The recording or streaming encoder is a separate setting.</p>
+<ol><li>Close OBS. Open Settings → System → Display → Graphics. Add a desktop app and browse to <code>C:\Program Files\obs-studio\bin\64bit\obs64.exe</code> or your actual installation path.</li>
+<li>Select OBS → Options. Pick the named adapter under High performance or Power saving. Check the GPU name before saving. Let Windows decide restores automatic selection.</li>
+<li>Restart OBS. Open Help → Log Files → View Current Log. Find <code>Loading up D3D11 on adapter</code> for the active GPU and <code>[FollowCam] YuNet ready</code> for the CPU detector.</li>
+<li>Check Game Capture again. If Chiaki or a game turns black, match its GPU to OBS or revert the preference. Changing the encoder to NVENC or Quick Sync does not move face detection.</li></ol>
+<h2 id="fix">Troubleshooting and removal</h2>
+<p><b>Filter missing?</b> Check the folder nesting, OBS version and Effect Filters list. Check the log for followcam.dll errors. If Windows reports missing MSVC runtime files, install the official <a href="https://aka.ms/vc14/vc_redist.x64.exe">Microsoft Visual C++ x64 runtime</a> and restart OBS.</p>
+<p><b>No tracking?</b> Check Follow face, zoom above 1×, lighting and face size. Reduce existing scene crops. Test with one clearly visible face. This build targets SDR.</p>
+<p><b>Remove or update</b> To uninstall, first remove the filter from your camera, close OBS, then select FollowCam in Windows Settings → Apps → Installed apps → Uninstall. For an upgrade, leave the filter in place, exit OBS and run the new installer.</p>
+<p>References · <a href="https://obsproject.com/kb/plugins-guide">OBS plugins</a> · <a href="https://obsproject.com/kb/gpu-selection-guide">GPU selection</a> · <a href="https://obsproject.com/kb/system-requirements/">OBS requirements</a> · <a href="https://obsproject.com/kb/encoding-performance-troubleshooting">Performance</a></p>
+</html>
+
+

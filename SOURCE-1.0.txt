@@ -1,0 +1,15 @@
+FollowCam 1.0 for Windows x64
+
+The plugin and installer source is provided under GPL-2.0-or-later. See COPYING. See the plugin data directory for ONNX Runtime and YuNet notices. Qt is dynamically linked against the user's OBS installation. No Qt DLL is included.
+
+Build from a writable copy of this directory as described in BUILD.txt. Include the frontend/api directory in the OBS sources. For the additional build dependencies extract these official packages.
+
+deps/qt6 (include and lib folders)
+https://github.com/obsproject/obs-deps/releases/download/2026-10-23/windows-deps-qt6-2026-10-23-x64.zip
+SHA256 78cd7a138464bb6edcdd3b85fcd63a5a7c69e369629963f3bc395bab74fb3f47
+
+deps/nsis-3.11
+https://downloads.sourceforge.net/project/nsis/NSIS%203/3.11/nsis-3.11.zip
+SHA256 C7D27F780DDB6CFFB4730138CD1591E841F4B7EDB155856901CDF5F214394FA1
+
+Run build.cmd, then create Setup and run deps\nsis-3.11\makensis.exe installer.nsi. Set FC_DOCK_TEST=1 before verify.cmd for the additional offline Qt integration checks. For the isolated test installer create build and use makensis /DTEST_BUILD installer.nsi.
